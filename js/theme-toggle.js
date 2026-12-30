@@ -82,22 +82,6 @@
       this._button = this.shadowRoot.querySelector('button')
       this._button.addEventListener('click', () => this.#toggle())
       this.#syncFromDocument()
-      this._systemDark = window.matchMedia('(prefers-color-scheme: dark)')
-      this._systemDark.addEventListener('change', this.#onSystemChange)
-    }
-
-    disconnectedCallback() {
-      this._systemDark?.removeEventListener('change', this.#onSystemChange)
-    }
-
-    /** Follow live system changes until the visitor makes an explicit choice. */
-    #onSystemChange = ({ matches }) => {
-      let stored = null
-      try {
-        stored = localStorage.getItem(STORAGE_KEY)
-      } catch {}
-      if (stored === 'light' || stored === 'dark') return
-      this.#applyTheme(matches ? 'dark' : 'light', { persist: false })
     }
 
     #toggle() {
