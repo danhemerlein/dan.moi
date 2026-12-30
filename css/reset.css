@@ -64,7 +64,13 @@
 
 :root {
   --dropdown-scroll-max-height-list: min(48vh, calc(100vh - 14rem));
-  --dropdown-scroll-max-height-detail: calc(100dvh - 4rem);
+  --dropdown-scroll-max-height-detail: calc(100dvh - 5rem);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --dropdown-scroll-max-height-detail: calc(100dvh - 4rem);
+  }
 }
 
 :root[data-theme="dark"] {
