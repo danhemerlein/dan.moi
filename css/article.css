@@ -8,6 +8,7 @@
 .article-body {
   color: var(--color-ink);
   margin-top: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
 .panel-scroll__article .article-body[aria-busy='true'] {

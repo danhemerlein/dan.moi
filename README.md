@@ -34,6 +34,14 @@ Append these query params to any URL (including direct article links) to jump st
 - `?dev-mode=music-list` — Makes Music panel opens and stays open
 - `?dev-mode=moodboard` — Collects Moods panel opens and stays open
 
+## Development Workflow
+
+`develop` is the integration branch, and `main` is the production branch.
+
+1. Create a branch from `develop`, such as `fix/article-overflow`.
+2. Open a pull request into `develop` and merge it.
+3. To deploy, open a pull request from `develop` into `main` and merge it. Netlify deploys the site from `main`.
+
 ## Architecture
 
 See `CLAUDE.md` for details on the component structure, Contentful data fetching, and CSS conventions.

@@ -1019,11 +1019,11 @@
                 <code class="ds-inline-code">data-theme</code> attribute on
                 <code class="ds-inline-code">&lt;html&gt;</code> and persists
                 the choice to <code class="ds-inline-code">localStorage</code>.
-                Dark mode is opt-in only: a first-time visitor always sees light
-                mode, regardless of their OS
-                <code class="ds-inline-code">prefers-color-scheme</code> &mdash;
+                A first-time visitor gets the theme matching their OS
+                <code class="ds-inline-code">prefers-color-scheme</code>, and
+                the page follows live OS changes until they use the toggle.
                 <code class="ds-inline-code">theme-init.js</code> applies the
-                stored choice (or defaults to light) before first paint, so
+                stored choice (or the OS preference) before first paint, so
                 there&rsquo;s no flash of the wrong theme.
               </p>
 

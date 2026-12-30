@@ -27,6 +27,11 @@ Serves on port 3333 by default (override with `PORT` env var). Open `http://loca
 
 **Environment:** Contentful credentials go in `.env` (see `.env.example`. The server reads these and exposes them to the browser at runtime via the `/contentful-env.js` endpoint as `window.CONTENTFUL_CONFIG`.
 
+## Git Workflow
+
+- Branch from `develop` and open pull requests into `develop`, never directly into `main`.
+- To deploy, merge `develop` into `main`. Only do this when the user asks for a deploy.
+
 ## Architecture
 
 ### Single-Page Application
