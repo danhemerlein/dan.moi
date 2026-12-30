@@ -1,11 +1,9 @@
 (function () {
-  // Dark mode is opt-in only (TH-02, deliberate product decision): a
-  // first-time visitor always sees light mode's full-color pastel
-  // branding, regardless of prefers-color-scheme. Dark/desaturated mode
-  // is only reached by an explicit toggle (theme-toggle.js), which is
-  // what makes it into localStorage here.
+  // Default to the system preference. An explicit choice made with the
+  // toggle (theme-toggle.js) is stored in localStorage and takes priority.
   var stored = null;
   try { stored = localStorage.getItem('theme'); } catch (e) {}
-  var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
+  var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var theme = stored === 'light' || stored === 'dark' ? stored : system;
   document.documentElement.setAttribute('data-theme', theme);
 })();
